@@ -2,6 +2,19 @@
 
 All notable changes to `laravel-scout-relations` will be documented in this file.
 
+## 2.1.0 - 2026-12-24
+
+- When a child moves to another parent, the previous parent is now re-indexed as well, for `BelongsTo` and `MorphTo` relations.
+
+### What's Changed
+
+* Re-index the previous parent when a child moves by @francoism90 in https://github.com/foxws/laravel-scout-relations/pull/26
+* Bump shivammathur/setup-php from 2.40.0 to 2.41.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-relations/pull/25
+* Bump stefanzweifel/changelog-updater-action from 1.13.3 to 1.13.4 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-relations/pull/24
+* Bump stefanzweifel/git-auto-commit-action from 7.2.1 to 7.3.1 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-relations/pull/23
+
+**Full Changelog**: https://github.com/foxws/laravel-scout-relations/compare/2.0.0...2.1.0
+
 ## 2.0.0 - 2026-11-23
 
 This release requires PHP 8.5 or newer and Laravel 13. PHP 8.4 and Laravel 12 are no longer supported, and PHP 8.6 is now tested in CI. Stay on the previous major version if you still run PHP 8.4 or Laravel 12.
@@ -55,12 +68,12 @@ Re-indexing related models now behaves like Scout's own observer:
 
 ### What's Changed
 
-* Bump actions/upload-pages-artifact from 3 to 5 by @dependabot[bot] in https://github.com/foxws/laravel-scout-relations/pull/11
-* Bump actions/deploy-pages from 4 to 5 by @dependabot[bot] in https://github.com/foxws/laravel-scout-relations/pull/10
-* Bump actions/setup-node from 4 to 7 by @dependabot[bot] in https://github.com/foxws/laravel-scout-relations/pull/9
-* Bump actions/checkout from 4 to 7 by @dependabot[bot] in https://github.com/foxws/laravel-scout-relations/pull/8
-* Bump pnpm/action-setup from 4 to 6 by @dependabot[bot] in https://github.com/foxws/laravel-scout-relations/pull/7
-* Bump react from 19.2.8 to 19.3.0 in /website by @dependabot[bot] in https://github.com/foxws/laravel-scout-relations/pull/12
+* Bump actions/upload-pages-artifact from 3 to 5 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-relations/pull/11
+* Bump actions/deploy-pages from 4 to 5 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-relations/pull/10
+* Bump actions/setup-node from 4 to 7 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-relations/pull/9
+* Bump actions/checkout from 4 to 7 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-relations/pull/8
+* Bump pnpm/action-setup from 4 to 6 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-relations/pull/7
+* Bump react from 19.2.8 to 19.3.0 in /website by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-relations/pull/12
 * Migrate docs to laravel-docs front matter and simplify prose by @francoism90 in https://github.com/foxws/laravel-scout-relations/pull/13
 
 **Full Changelog**: https://github.com/foxws/laravel-scout-relations/compare/1.0.0...1.0.1
@@ -69,13 +82,13 @@ Re-indexing related models now behaves like Scout's own observer:
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/foxws/laravel-scout-relations/pull/3
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-relations/pull/3
 * Refactor ScoutRelationsCommand and ServiceProvider; add Tag and TaggedAuthor models by @francoism90 in https://github.com/foxws/laravel-scout-relations/pull/5
-* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/foxws/laravel-scout-relations/pull/4
+* Bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/foxws/laravel-scout-relations/pull/4
 
 ### New Contributors
 
-* @dependabot[bot] made their first contribution in https://github.com/foxws/laravel-scout-relations/pull/3
+* @dependabot\[bot\] made their first contribution in https://github.com/foxws/laravel-scout-relations/pull/3
 
 **Full Changelog**: https://github.com/foxws/laravel-scout-relations/compare/0.0.2...1.0.0
 
