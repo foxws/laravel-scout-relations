@@ -96,7 +96,6 @@ php artisan scout:index-relations "App\Models\Author"
 | --- | --- | --- |
 | `enabled` | `SCOUT_RELATIONS_ENABLED` | `true` |
 | `chunk.searchable` | `SCOUT_RELATIONS_CHUNK_SEARCHABLE` | `500` (also used when not positive) |
-| `chunk.unsearchable` | `SCOUT_RELATIONS_CHUNK_UNSEARCHABLE` | `500` (reserved, unused) |
 
 ## Rules
 

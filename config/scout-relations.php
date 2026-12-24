@@ -27,7 +27,6 @@ return [
 
     'chunk' => [
         'searchable' => (int) env('SCOUT_RELATIONS_CHUNK_SEARCHABLE', 500),
-        'unsearchable' => (int) env('SCOUT_RELATIONS_CHUNK_UNSEARCHABLE', 500),
     ],
 
 ];
