@@ -92,6 +92,7 @@ Now whenever an `Author` is saved with changes or deleted, all of its `Post` rec
 The trait hooks into Eloquent's `saved` and `deleted` model events:
 
 - **`saved`** — re-indexes relations only when the save changed the model, avoiding unnecessary indexing on no-op saves.
+- **`saved`, after a move** — when a searchable `belongsTo` or `morphTo` relation points to another parent, the previous parent is re-indexed too.
 - **`deleted`** — re-indexes relations so the search index reflects the parent's removal. The related keys are read before the delete, so relations whose rows the database cascades away (such as a pivot table with `ON DELETE CASCADE`) are re-indexed too.
 
 The related models are re-indexed the way Scout's own observer would:

@@ -9,6 +9,8 @@ use Foxws\ScoutRelations\Tests\Fixtures\Comment;
 use Foxws\ScoutRelations\Tests\Fixtures\CommentAuthor;
 use Foxws\ScoutRelations\Tests\Fixtures\Post;
 use Foxws\ScoutRelations\Tests\Fixtures\RelationsAuthor;
+use Foxws\ScoutRelations\Tests\Fixtures\Reply;
+use Foxws\ScoutRelations\Tests\Fixtures\Tag;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
@@ -52,6 +54,7 @@ beforeEach(function () {
 });
 
 afterEach(function () {
+    Schema::dropIfExists('replies');
     Schema::dropIfExists('author_tag');
     Schema::dropIfExists('tags');
     Schema::dropIfExists('comments');
@@ -354,3 +357,30 @@ it('does not reindex on a later save without changes', function () {
 
     Queue::assertNothingPushed();
 });
+
+it('reindexes the previous and the new parent when a child moves', function (array $from, array $to, array $expected) {
+    config(['scout.queue' => true]);
+    Queue::fake();
+
+    Schema::create('replies', function (Blueprint $table) {
+        $table->id();
+        $table->unsignedBigInteger('post_id')->nullable();
+        $table->nullableMorphs('subject');
+        $table->timestamps();
+    });
+
+    createAuthorWithPosts(3);
+    DB::table('tags')->insert(['id' => 9]);
+    $replyId = DB::table('replies')->insertGetId($from);
+
+    Reply::find($replyId)->update($to);
+
+    expect(indexedIds())->toBe($expected);
+})->with([
+    'belongsTo' => [['post_id' => 1], ['post_id' => 2], [1, 2]],
+    'belongsTo, without a new parent' => [['post_id' => 1], ['post_id' => null], [1]],
+    'belongsTo, without a previous parent' => [['post_id' => null], ['post_id' => 2], [2]],
+    'morphTo, same type' => [['subject_type' => Post::class, 'subject_id' => 1], ['subject_id' => 3], [1, 3]],
+    'morphTo, another type' => [['subject_type' => Post::class, 'subject_id' => 1], ['subject_type' => Tag::class, 'subject_id' => 9], [1, 9]],
+    'not moved' => [['post_id' => 1], ['created_at' => '2026-01-01 00:00:00'], [1]],
+]);

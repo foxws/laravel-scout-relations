@@ -8,6 +8,8 @@ use Foxws\ScoutRelations\Support\SearchableRelationsState;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Config;
@@ -34,6 +36,7 @@ trait HasSearchableRelations
 
             if ($model->shouldReindexSearchableRelations()) {
                 $model->reindexSearchableRelations();
+                $model->indexSearchableRelations($model->previousSearchableRelationKeys());
             }
         });
 
@@ -117,6 +120,34 @@ trait HasSearchableRelations
         }
 
         return $keys;
+    }
+
+    /**
+     * The keys of the parents this model belonged to before the save that is finishing, for the
+     * searchable relations it moved to another parent. Eloquent syncs the original attributes after
+     * the "saved" event, so they still hold the previous foreign keys.
+     *
+     * @return list<array{model: Model, keys: list<mixed>}>
+     */
+    protected function previousSearchableRelationKeys(): array
+    {
+        $moved = array_values(array_filter($this->searchableRelations(), function (string $name): bool {
+            $relation = $this->{$name}();
+
+            return match (true) {
+                $relation instanceof MorphTo => $this->isDirty([$relation->getForeignKeyName(), $relation->getMorphType()]),
+                $relation instanceof BelongsTo => $this->isDirty($relation->getForeignKeyName()),
+                default => false,
+            };
+        }));
+
+        if ($moved === []) {
+            return [];
+        }
+
+        return $this->newInstance([], true)
+            ->setRawAttributes($this->getRawOriginal(), true)
+            ->searchableRelationKeys($moved);
     }
 
     /**
