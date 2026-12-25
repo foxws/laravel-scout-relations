@@ -120,7 +120,6 @@ Available options in `config/scout-relations.php`:
 |---|---|---|---|
 | `enabled` | `SCOUT_RELATIONS_ENABLED` | `true` | Disable all automatic relation syncing |
 | `chunk.searchable` | `SCOUT_RELATIONS_CHUNK_SEARCHABLE` | `500` | Chunk size for `searchable()` calls; `500` when not positive |
-| `chunk.unsearchable` | `SCOUT_RELATIONS_CHUNK_UNSEARCHABLE` | `500` | Chunk size reserved for future use |
 
 ## Artisan command
 
